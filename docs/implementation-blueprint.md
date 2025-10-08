@@ -13,7 +13,7 @@
 This PoC consists of three main layers:
 1. **Database Layer** - SQLite with user, credential, and metadata tables
 2. **Backend Layer** - FastAPI with authentication, CRUD operations, and Blockcerts integration
-3. **Frontend Layer** - Next.js with admin and student portals
+3. **Frontend Layer** - Next.js with admin and student portals (in `/src` directory)
 
 ### Development Strategy
 - **Incremental Development**: Each step builds on previous work
@@ -111,7 +111,7 @@ Create the initial project structure for a full-stack application with Next.js f
 Requirements:
 1. Create a monorepo structure with:
    - `/backend` directory for FastAPI
-   - `/frontend` directory for Next.js
+   - `/src` directory for Next.js
    - Root-level `.gitignore`, `README.md`
 
 2. Backend setup:
@@ -124,7 +124,7 @@ Requirements:
 3. Frontend setup:
    - Initialize Next.js 14+ with TypeScript, Tailwind CSS, App Router
    - Create basic folder structure: `app/`, `components/`, `lib/`, `types/`
-   - Create `frontend/.env.local.example` with placeholder environment variables
+   - Create `src/.env.local.example` with placeholder environment variables
 
 4. Root configuration:
    - Create `.gitignore` ignoring node_modules, .env, __pycache__, .venv, .next
@@ -133,7 +133,7 @@ Requirements:
 
 5. Initial files to create:
    - `backend/main.py` with FastAPI app and GET `/health` endpoint returning {"status": "ok"}
-   - `frontend/app/page.tsx` with simple welcome message
+   - `src/app/page.tsx` with simple welcome message
    - Both `.env.example` files with comments explaining each variable
 
 Output:
@@ -143,7 +143,7 @@ Output:
 ```
 
 ### Deliverables
-- [ ] Project structure created with `/backend` and `/frontend` directories
+- [ ] Project structure created with `/backend` and `/src` directories
 - [ ] Backend runs successfully with `uvicorn main:app --reload` on port 8000
 - [ ] Frontend runs successfully with `npm run dev` on port 3000
 - [ ] `/health` endpoint returns 200 OK with `{"status": "ok"}`
@@ -470,43 +470,43 @@ Set up Next.js app with authentication context, API client, and login page.
 Create the authentication infrastructure for the Next.js frontend with login page and protected routes.
 
 Requirements:
-1. Create `frontend/lib/api.ts`:
+1. Create `src/lib/api.ts`:
    - API client with base URL from environment variable
    - Functions: login(username, password), logout()
    - Helper function to get/set/remove token from localStorage
    - Axios instance with auth token interceptor
 
-2. Create `frontend/types/index.ts`:
+2. Create `src/types/index.ts`:
    - User type: { id: string, username: string, email: string, full_name: string, role: 'admin' | 'student', wallet_public_key?: string }
    - AuthContextType: { user: User | null, login: fn, logout: fn, loading: boolean }
 
-3. Create `frontend/components/AuthProvider.tsx`:
+3. Create `src/components/AuthProvider.tsx`:
    - React context for authentication state
    - Load user from token on mount
    - Provide login/logout functions
    - Store token in localStorage
 
-4. Create `frontend/app/login/page.tsx`:
+4. Create `src/app/login/page.tsx`:
    - Login form with username and password fields
    - Call login API on submit
    - On success, redirect to appropriate dashboard (admin or student)
    - Show error message for invalid credentials
    - Use Tailwind CSS for styling
 
-5. Create `frontend/components/ProtectedRoute.tsx`:
+5. Create `src/components/ProtectedRoute.tsx`:
    - Component that checks authentication
    - Redirects to /login if not authenticated
    - Optionally checks role (admin or student)
    - Shows loading state while checking auth
 
-6. Update `frontend/app/layout.tsx`:
+6. Update `src/app/layout.tsx`:
    - Wrap children with AuthProvider
    - Add basic styling and meta tags
 
-7. Update `frontend/.env.local.example`:
+7. Update `src/.env.local.example`:
    - NEXT_PUBLIC_API_URL=http://localhost:8000
 
-8. Create `frontend/lib/hooks.ts`:
+8. Create `src/lib/hooks.ts`:
    - useAuth() hook to access auth context
    - useRequireAuth() hook that redirects if not authenticated
 
@@ -538,7 +538,7 @@ Create the basic admin dashboard layout with navigation and placeholder pages.
 Build the admin dashboard shell with navigation, layout, and placeholder pages.
 
 Requirements:
-1. Create `frontend/app/admin/layout.tsx`:
+1. Create `src/app/admin/layout.tsx`:
    - Protected layout requiring admin role
    - Navigation sidebar/header with links:
      - Dashboard (/)
@@ -548,7 +548,7 @@ Requirements:
    - Keep Reading branding/logo placeholder
    - Responsive design with Tailwind CSS
 
-2. Create `frontend/app/admin/page.tsx` (Dashboard):
+2. Create `src/app/admin/page.tsx` (Dashboard):
    - Protected route for admins
    - Statistics cards (placeholder data for now):
      - Total Credentials Issued
@@ -558,19 +558,19 @@ Requirements:
    - "Create New Credential" button (navigates to /admin/credentials/create)
    - Welcome message with admin's name
 
-3. Create `frontend/app/admin/credentials/page.tsx`:
+3. Create `src/app/admin/credentials/page.tsx`:
    - Placeholder page with title "Credentials"
    - Empty state message: "Credential list coming soon"
 
-4. Create `frontend/app/admin/students/page.tsx`:
+4. Create `src/app/admin/students/page.tsx`:
    - Placeholder page with title "Students"
    - Empty state message: "Student list coming soon"
 
-5. Create `frontend/app/admin/credentials/create/page.tsx`:
+5. Create `src/app/admin/credentials/create/page.tsx`:
    - Placeholder page with title "Create Credential"
    - Message: "Form coming soon"
 
-6. Create `frontend/components/admin/Sidebar.tsx`:
+6. Create `src/components/admin/Sidebar.tsx`:
    - Reusable sidebar component
    - Navigation links with active state styling
    - User info display
@@ -609,7 +609,7 @@ Create the basic student dashboard layout with navigation and placeholder pages.
 Build the student dashboard shell with navigation, layout, and placeholder pages.
 
 Requirements:
-1. Create `frontend/app/student/layout.tsx`:
+1. Create `src/app/student/layout.tsx`:
    - Protected layout requiring student role
    - Navigation header with links:
      - Dashboard (/)
@@ -619,7 +619,7 @@ Requirements:
    - Keep Reading branding
    - Responsive design
 
-2. Create `frontend/app/student/page.tsx` (Dashboard):
+2. Create `src/app/student/page.tsx` (Dashboard):
    - Protected route for students
    - Statistics cards (placeholder):
      - Total Credentials Earned
@@ -631,17 +631,17 @@ Requirements:
    - Button to set up wallet (navigates to /student/profile)
    - List of recent credentials (placeholder: "No credentials yet")
 
-3. Create `frontend/app/student/credentials/page.tsx`:
+3. Create `src/app/student/credentials/page.tsx`:
    - Placeholder page with title "My Credentials"
    - Empty state: "You haven't earned any credentials yet"
 
-4. Create `frontend/app/student/profile/page.tsx`:
+4. Create `src/app/student/profile/page.tsx`:
    - Placeholder page with title "Profile"
    - Display user info: name, email, username
    - Display wallet status
    - Placeholder for wallet setup form
 
-5. Create `frontend/components/student/Header.tsx`:
+5. Create `src/components/student/Header.tsx`:
    - Reusable header component
    - Navigation links
    - User info with dropdown
@@ -679,11 +679,11 @@ Implement the admin students list page with API integration, search, and paginat
 Build the admin students list page with search functionality and data table.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - fetchStudents(params: { search?: string, limit?: number, offset?: number })
    - Returns StudentListResponse from backend
 
-2. Create `frontend/components/admin/StudentTable.tsx`:
+2. Create `src/components/admin/StudentTable.tsx`:
    - Data table component with columns:
      - Full Name
      - Username
@@ -692,7 +692,7 @@ Requirements:
    - Props: students array
    - Responsive design with Tailwind
 
-3. Update `frontend/app/admin/students/page.tsx`:
+3. Update `src/app/admin/students/page.tsx`:
    - Fetch students on mount using API
    - Search input that filters students
    - Display StudentTable with fetched data
@@ -701,7 +701,7 @@ Requirements:
    - Pagination controls (if total > limit)
    - Empty state: "No students found"
 
-4. Create `frontend/components/LoadingSpinner.tsx`:
+4. Create `src/components/LoadingSpinner.tsx`:
    - Reusable loading spinner component
 
 5. Add error handling:
@@ -737,17 +737,17 @@ Build the credential creation form with validation, student selection, and API i
 Implement the admin credential creation form with all required fields and validation.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - createCredential(data: CreateCredentialRequest)
    - Returns CreateCredentialResponse
 
-2. Create `frontend/components/admin/StudentSelect.tsx`:
+2. Create `src/components/admin/StudentSelect.tsx`:
    - Searchable dropdown component for selecting student
    - Fetches students from API
    - Displays student name and email
    - Search by name or email
 
-3. Update `frontend/app/admin/credentials/create/page.tsx`:
+3. Update `src/app/admin/credentials/create/page.tsx`:
    - Form with fields:
      - Student (StudentSelect component)
      - Subject (text input)
@@ -766,7 +766,7 @@ Requirements:
      - Redirect to credentials list
    - Error handling with user-friendly messages
 
-4. Create `frontend/components/admin/MetadataInput.tsx`:
+4. Create `src/components/admin/MetadataInput.tsx`:
    - Component for adding key-value metadata pairs
    - Add/remove buttons
    - Props: value, onChange
@@ -806,11 +806,11 @@ Build the credentials list page with filtering, sorting, and credential details.
 Implement the admin credentials list page with filtering and data table.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - fetchCredentials(params: { student_id?, status?, subject?, from_date?, to_date?, limit?, offset? })
    - Returns AdminCredentialListResponse
 
-2. Create `frontend/components/admin/CredentialTable.tsx`:
+2. Create `src/components/admin/CredentialTable.tsx`:
    - Data table with columns:
      - Student Name
      - Subject
@@ -822,11 +822,11 @@ Requirements:
    - Click row or button to navigate to detail page
    - Sort by clicking column headers
 
-3. Create `frontend/components/StatusBadge.tsx`:
+3. Create `src/components/StatusBadge.tsx`:
    - Reusable status badge component
    - Color coding: pending=yellow, issued=green, failed=red
 
-4. Update `frontend/app/admin/credentials/page.tsx`:
+4. Update `src/app/admin/credentials/page.tsx`:
    - Fetch credentials on mount
    - Filter controls:
      - Student search/select
@@ -839,7 +839,7 @@ Requirements:
    - Loading and error states
    - Empty state: "No credentials found"
 
-5. Create `frontend/components/admin/CredentialFilters.tsx`:
+5. Create `src/components/admin/CredentialFilters.tsx`:
    - Reusable filter component
    - Props: filters, onFilterChange
    - All filter inputs grouped
@@ -875,11 +875,11 @@ Build the credential detail view showing all information and metadata.
 Implement the admin credential detail page with all credential information.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - fetchCredentialDetail(credentialId: string)
    - Returns AdminCredentialDetailResponse
 
-2. Create `frontend/app/admin/credentials/[id]/page.tsx`:
+2. Create `src/app/admin/credentials/[id]/page.tsx`:
    - Fetch credential detail by ID from URL params
    - Display credential information in sections:
 
@@ -909,11 +909,11 @@ Requirements:
    - Error state (credential not found)
    - Back button to credentials list
 
-3. Create `frontend/components/admin/CredentialDetailCard.tsx`:
+3. Create `src/components/admin/CredentialDetailCard.tsx`:
    - Reusable card component for displaying credential sections
    - Clean, organized layout
 
-4. Create `frontend/components/ScoreIndicator.tsx`:
+4. Create `src/components/ScoreIndicator.tsx`:
    - Visual score display with progress bar
    - Color coding based on score vs threshold
 
@@ -948,11 +948,11 @@ Implement the wallet setup interface for students to provide their Blockcerts wa
 Build the student wallet setup flow with instructions and key input.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - updateWallet(walletPublicKey: string)
    - Returns UpdateWalletResponse
 
-2. Create `frontend/components/student/WalletSetupInstructions.tsx`:
+2. Create `src/components/student/WalletSetupInstructions.tsx`:
    - Step-by-step instructions component:
      1. Download Blockcerts Wallet (with links)
      2. Create wallet and save recovery phrase
@@ -962,7 +962,7 @@ Requirements:
    - Expandable/collapsible instructions
    - Links to Blockcerts resources
 
-3. Update `frontend/app/student/profile/page.tsx`:
+3. Update `src/app/student/profile/page.tsx`:
    - Display current wallet status:
      - If no wallet: show WalletSetupInstructions
      - If has wallet: show masked wallet key with copy button
@@ -984,12 +984,12 @@ Requirements:
      - Confirmation dialog
      - Same form as initial setup
 
-4. Create `frontend/components/student/WalletStatusCard.tsx`:
+4. Create `src/components/student/WalletStatusCard.tsx`:
    - Display wallet connection status
    - Show public key (masked: first 8 chars ... last 6 chars)
    - Copy button
 
-5. Add validation helper in `frontend/lib/validation.ts`:
+5. Add validation helper in `src/lib/validation.ts`:
    - validateWalletKey(key: string): boolean
    - Basic format validation
 
@@ -1023,11 +1023,11 @@ Build the student credentials view showing pending and issued credentials.
 Implement the student credentials list page with card layout and filtering by status.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - fetchStudentCredentials()
    - Returns CredentialListResponse
 
-2. Create `frontend/components/student/CredentialCard.tsx`:
+2. Create `src/components/student/CredentialCard.tsx`:
    - Card component displaying:
      - Subject badge (colored by subject)
      - Topic (prominent)
@@ -1038,7 +1038,7 @@ Requirements:
    - Different styling for pending vs issued
    - Responsive card design
 
-3. Update `frontend/app/student/credentials/page.tsx`:
+3. Update `src/app/student/credentials/page.tsx`:
    - Fetch student's credentials on mount
    - Tab navigation:
      - All Credentials
@@ -1052,7 +1052,7 @@ Requirements:
    - Loading state
    - Error handling
 
-4. Create `frontend/components/student/CredentialGrid.tsx`:
+4. Create `src/components/student/CredentialGrid.tsx`:
    - Grid layout component for credential cards
    - Responsive (1 col mobile, 2 col tablet, 3 col desktop)
 
@@ -1092,12 +1092,12 @@ Build the student credential detail view with claim functionality (placeholder f
 Implement the student credential detail page with claim button and credential information.
 
 Requirements:
-1. Create `frontend/lib/api.ts` additions:
+1. Create `src/lib/api.ts` additions:
    - fetchStudentCredentialDetail(credentialId: string)
    - Returns CredentialDetailResponse
    - issueCredential(credentialId: string) - will implement blockchain logic later
 
-2. Create `frontend/app/student/credentials/[id]/page.tsx`:
+2. Create `src/app/student/credentials/[id]/page.tsx`:
    - Fetch credential detail by ID
    - Verify credential belongs to current user (API handles this)
    - Display sections:
@@ -1128,17 +1128,17 @@ Requirements:
    - Loading and error states
    - Back button
 
-3. Create `frontend/components/student/ClaimCredentialSection.tsx`:
+3. Create `src/components/student/ClaimCredentialSection.tsx`:
    - Section for claiming pending credentials
    - Wallet check
    - Claim button with confirmation dialog
 
-4. Create `frontend/components/student/IssuedCredentialSection.tsx`:
+4. Create `src/components/student/IssuedCredentialSection.tsx`:
    - Section for issued credentials
    - Blockchain info display
    - Action buttons
 
-5. Create `frontend/components/student/ImportInstructions.tsx`:
+5. Create `src/components/student/ImportInstructions.tsx`:
    - Expandable instructions for importing to Blockcerts wallet
 
 Output:
@@ -1232,11 +1232,11 @@ Connect the frontend claim button to the backend issuance endpoint with status p
 Implement the credential issuance flow on the frontend with loading states and success handling.
 
 Requirements:
-1. Update `frontend/lib/api.ts`:
+1. Update `src/lib/api.ts`:
    - issueCredential(credentialId: string) - call POST endpoint
    - checkCredentialStatus(credentialId: string) - call GET status endpoint
 
-2. Update `frontend/app/student/credentials/[id]/page.tsx`:
+2. Update `src/app/student/credentials/[id]/page.tsx`:
    - Wire up "Issue Credential" button:
      - Show confirmation dialog
      - Call issueCredential on confirm
@@ -1247,7 +1247,7 @@ Requirements:
        - Update UI when status changes
      - Handle errors with user-friendly messages
 
-3. Create `frontend/components/ConfirmationDialog.tsx`:
+3. Create `src/components/ConfirmationDialog.tsx`:
    - Reusable confirmation dialog
    - Props: title, message, onConfirm, onCancel
 
@@ -1525,12 +1525,12 @@ Update the student credential detail page to display blockchain information for 
 Update the student credential detail page to show blockchain information and enable downloads.
 
 Requirements:
-1. Update `frontend/app/student/credentials/[id]/page.tsx`:
+1. Update `src/app/student/credentials/[id]/page.tsx`:
    - After successful issuance, refresh credential data
    - Display IssuedCredentialSection when status='issued'
    - Hide ClaimCredentialSection
 
-2. Update `frontend/components/student/IssuedCredentialSection.tsx`:
+2. Update `src/components/student/IssuedCredentialSection.tsx`:
    - Display blockchain information:
      - Credential Hash (with copy button)
      - Transaction Hash (with copy button and Etherscan link)
@@ -1547,12 +1547,12 @@ Requirements:
    - Generate QR code from credential JSON
    - Display in modal/expandable section
 
-4. Create download functionality in `frontend/lib/utils.ts`:
+4. Create download functionality in `src/lib/utils.ts`:
    - Function `downloadCredentialJSON(credential, filename)`
    - Triggers file download
    - Filename format: `KR-credential-{identifier}.json`
 
-5. Create `frontend/components/student/BlockchainInfo.tsx`:
+5. Create `src/components/student/BlockchainInfo.tsx`:
    - Display hash with copy button
    - External link icon for Etherscan
    - Sepolia network indicator
@@ -1619,7 +1619,7 @@ Requirements:
    - Ensure JSON is valid Blockcerts format
    - Return 500 if JSON is malformed
 
-4. Update `frontend/lib/api.ts`:
+4. Update `src/lib/api.ts`:
    - downloadCredential(credentialId: string)
    - Handle file download response
    - Trigger browser download
@@ -1660,7 +1660,7 @@ Update admin credential detail page to show blockchain information.
 Enhance the admin credential detail page to display blockchain issuance information.
 
 Requirements:
-1. Update `frontend/app/admin/credentials/[id]/page.tsx`:
+1. Update `src/app/admin/credentials/[id]/page.tsx`:
    - Show blockchain section for issued credentials
    - Display:
      - Transaction Hash with Etherscan link
@@ -1673,7 +1673,7 @@ Requirements:
      - Show "Not yet issued" message
      - No blockchain info
 
-2. Create `frontend/components/admin/BlockchainStatusCard.tsx`:
+2. Create `src/components/admin/BlockchainStatusCard.tsx`:
    - Card displaying blockchain status
    - Color-coded status (pending=yellow, issued=green, failed=red)
    - Transaction details for issued credentials
@@ -1688,7 +1688,7 @@ Requirements:
    - Download credential JSON
 
 5. Add timeline view:
-   - Create `frontend/components/admin/CredentialTimeline.tsx`
+   - Create `src/components/admin/CredentialTimeline.tsx`
    - Show credential lifecycle:
      - Created (date)
      - Student claimed (date) - when status changed to processing
@@ -1725,21 +1725,21 @@ Improve error handling, loading states, and user feedback throughout the applica
 Enhance error handling and loading states across the entire application.
 
 Requirements:
-1. Create `frontend/components/ErrorBoundary.tsx`:
+1. Create `src/components/ErrorBoundary.tsx`:
    - React error boundary component
    - Catches JavaScript errors
    - Shows user-friendly error page
    - Logs errors to console
    - "Try again" button
 
-2. Create `frontend/components/Toast.tsx`:
+2. Create `src/components/Toast.tsx`:
    - Toast notification system
    - Success, error, warning, info types
    - Auto-dismiss after 5 seconds
    - Stack multiple toasts
 
 3. Create toast context:
-   - `frontend/lib/toast-context.tsx`
+   - `src/lib/toast-context.tsx`
    - useToast() hook
    - showSuccess, showError, showWarning, showInfo methods
 
@@ -1812,7 +1812,7 @@ Requirements:
    - CORS enabled for this endpoint
 
 2. Create public verification page:
-   - `frontend/app/verify/[identifier]/page.tsx`
+   - `src/app/verify/[identifier]/page.tsx`
    - Public page (no auth)
    - Display credential information
    - Embedded Blockcerts verification
@@ -1823,7 +1823,7 @@ Requirements:
    - Option 2: Embedded verification in app
    - Instructions for manual verification
 
-4. Create `frontend/components/VerificationInstructions.tsx`:
+4. Create `src/components/VerificationInstructions.tsx`:
    - Step-by-step verification guide
    - How to use Universal Verifier
    - How to import to wallet
@@ -1900,13 +1900,13 @@ Requirements:
    - Filter by wallet status (has wallet / no wallet)
    - Export student list (CSV)
 
-4. Create `frontend/components/FilterPanel.tsx`:
+4. Create `src/components/FilterPanel.tsx`:
    - Reusable filter panel component
    - Expandable/collapsible
    - Apply/Reset buttons
    - Props: filters, onApply, onReset
 
-5. Create `frontend/components/SortableTable.tsx`:
+5. Create `src/components/SortableTable.tsx`:
    - Reusable table with sortable columns
    - Sort indicators (up/down arrows)
    - Props: columns, data, onSort
@@ -1961,7 +1961,7 @@ Requirements:
    - Return errors for any invalid entries
 
 2. Create CSV import page:
-   - `frontend/app/admin/credentials/import/page.tsx`
+   - `src/app/admin/credentials/import/page.tsx`
    - Upload CSV file
    - Map CSV columns to credential fields
    - Preview before import
@@ -1989,7 +1989,7 @@ Requirements:
    - Success/error count
    - Detailed error list
 
-7. Create `frontend/components/admin/CSVImporter.tsx`:
+7. Create `src/components/admin/CSVImporter.tsx`:
    - File upload component
    - CSV parsing (use papaparse library)
    - Validation before import
@@ -2068,12 +2068,12 @@ Requirements:
 
 4. Create chart components:
    - Install chart library (recharts or chart.js)
-   - `frontend/components/charts/LineChart.tsx`
-   - `frontend/components/charts/BarChart.tsx`
-   - `frontend/components/charts/PieChart.tsx`
+   - `src/components/charts/LineChart.tsx`
+   - `src/components/charts/BarChart.tsx`
+   - `src/components/charts/PieChart.tsx`
 
 5. Create activity feed:
-   - `frontend/components/admin/ActivityFeed.tsx`
+   - `src/components/admin/ActivityFeed.tsx`
    - Shows recent credentials created/issued
    - Timestamp with relative time
    - Links to credential details
@@ -2204,7 +2204,7 @@ Requirements:
    - Navigation optimized for touch
 
 2. Create mobile-specific components:
-   - `frontend/components/MobileNav.tsx`
+   - `src/components/MobileNav.tsx`
    - Hamburger menu
    - Slide-out drawer
    - Touch-optimized buttons
